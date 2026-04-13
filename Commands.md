@@ -4,11 +4,11 @@ Some universal terms used by commands:
 
 **<active_slot>**: Refers to a number between 0-3 that denotes the slot an active item or card/pill is using as a number. 0/1 are for active items and schoolbag items, or cards/pills. 2/3 are for pocket items and pocket items that are single use. Set to 0 for passive collectibles. See here for Values (https://moddingofisaac.com/docs/rep/enums/ActiveSlot.html).
 
-**<item_id>**: Refers to a letter and number used to specify a collectible/trinket/card/pill id (i.e. c118, t39, etc). Collectibles use the letter 'c' and a type (https://moddingofisaac.com/docs/rep/enums/CollectibleType.html). Trinkets use 't' and a type (https://moddingofisaac.com/docs/rep/enums/TrinketType.html). Cards use the letter 'k' and a card id (https://moddingofisaac.com/docs/rep/enums/Card.html). Pills use a 'p' and a pill color (https://moddingofisaac.com/docs/rep/enums/PillColor.html).
+**<item_id>**: Refers to a letter and number used to specify a collectible/trinket/card/pill id (i.e. c118, t39, etc). Collectibles use the letter 'c' and a type ([See here](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html)). Trinkets use 't' and a type ([See here](https://moddingofisaac.com/docs/rep/enums/TrinketType.html)). Cards use the letter 'k' and a card id ([See here](https://moddingofisaac.com/docs/rep/enums/Card.html)). Pills use a 'p' and a pill color ([See here](https://moddingofisaac.com/docs/rep/enums/PillColor.html)).
 
 **<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print' command. Most of the time, omitting player index means it defaults to P1.
 
-**<player_type>**: Refers to the type of a player (i.e. Isaac, Cain, etc) as a number. See here for Values (https://moddingofisaac.com/docs/rep/enums/PlayerType.html).
+**<player_type>**: Refers to the type of a player (i.e. Isaac, Cain, etc) as a number. ([See here](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
 
 
 ## Main Commands
