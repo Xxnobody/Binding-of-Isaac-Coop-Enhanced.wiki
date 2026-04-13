@@ -2,7 +2,7 @@ Here is every Command with its functions and options broken down. All commands s
 
 Some universal terms used by commands:
 
-**<active_slot>**: Refers to a number between 0-3 that denotes the slot an active item or card/pill is using as a number. 0/1 are for active items and schoolbag items, or cards/pills. 2/3 are for pocket items and pocket items that are single use. Set to 0 for passive collectibles. See here for Values (https://moddingofisaac.com/docs/rep/enums/ActiveSlot.html).
+**<active_slot>**: Refers to a number between 0-3 that denotes the slot an active item or card/pill is using as a number. 0/1 are for active items and schoolbag items, or cards/pills. 2/3 are for pocket items and pocket items that are single use. Set to 0 for passive collectibles. ([See here](https://moddingofisaac.com/docs/rep/enums/ActiveSlot.html)).
 
 **<item_id>**: Refers to a letter and number used to specify a collectible/trinket/card/pill id (i.e. c118, t39, etc). Collectibles use the letter 'c' and a type ([See here](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html)). Trinkets use 't' and a type ([See here](https://moddingofisaac.com/docs/rep/enums/TrinketType.html)). Cards use the letter 'k' and a card id ([See here](https://moddingofisaac.com/docs/rep/enums/Card.html)). Pills use a 'p' and a pill color ([See here](https://moddingofisaac.com/docs/rep/enums/PillColor.html)).
 
