@@ -13,11 +13,8 @@ Some universal terms used by commands:
 
 ## Main Commands
 
-#### coop players <print> <all/main>
-- Print player data used by the mod and Commands. all prints every character including twins (e.g. Esau).
-
-#### coop players <name> <player_index> <player_name>
-- Set the Global name used by modules for Custom Player Name. 
+##### coop players <print> <all/main>
+- Print player data used by the mod and Commands. 'all' prints every character including twins (e.g. Esau).
 
 #### coopgiveitem <item_id> <player_index> <active_slot> <use_twin>
 - Gives an item/trinket/card/pill to the chosen player index.
