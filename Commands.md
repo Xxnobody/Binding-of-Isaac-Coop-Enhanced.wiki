@@ -35,4 +35,9 @@ Some universal terms used by commands:
 
 ### coopgiveitem or (coop giveitem) <item_id> <player_index> <active_slot> <use_twin>
 - Gives an item/trinket/card/pill to the chosen player index.
-- 
+- Setting use twin to true gives the item to a twin (i.e. Esau).
+
+### coopremoveitem or (coop removeitem) <item_id> <player_index> <active_slot> <drop_item> <use_twin>
+- Removes an item/trinket/card/pill to the chosen player index.
+- Setting drop item to true causes an item pedestal, trinket, card, or pill to spawn after removal.
+- Setting use twin to true gives the item to a twin (i.e. Esau).
