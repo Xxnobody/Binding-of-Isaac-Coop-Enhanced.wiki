@@ -13,27 +13,27 @@ Some universal terms used by commands:
 
 ## Main Commands
 
-### coop players <print> <all/main>
+#### coop players <print> <all/main>
 - Print player data used by the mod and Commands. all prints every character including twins (e.g. Esau).
 
-### coop players <name> <player_index> <player_name>
+#### coop players <name> <player_index> <player_name>
 - Set the Global name used by modules for Custom Player Name. 
 
-### coop changeplayer <player_type> <player_index>
+#### coop changeplayer <player_type> <player_index>
 - Change characters near instantly. 
 - 'coop' can be omitted for this command.
 
-### coop removeplayer <player_index>
+#### coop removeplayer <player_index>
 - Removes characters near instantly.
 - Entering Player index 1 crashes the game.
 - 'coop' can be omitted for this command.
 
-### coop revive <player_index> <revive_cost> <reviver_index>
+#### coop revive <player_index> <revive_cost> <reviver_index>
 - Revives dead characters near instantly.
 - Adding a revive cost only revives the player if you have enough money. Setting this negative costs Red Heart Containers of another player starting with P1 or from the <reviver_index> instead.
 - 'coop' can be omitted for this command.
 
-### coopgiveitem or (coop giveitem) <item_id> <player_index> <active_slot> <use_twin>
+#### coopgiveitem or (coop giveitem) <item_id> <player_index> <active_slot> <use_twin>
 - Gives an item/trinket/card/pill to the chosen player index.
 - Setting use twin to true gives the item to a twin (i.e. Esau).
 
