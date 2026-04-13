@@ -43,7 +43,7 @@ Removes characters near instantly.
 
 `coop health <player_index> <health_type> <health_amount>`
 Modify the health of a player.
-- The type of heart(s) you want to add/remove from a player. Send 'health types' to get a list of health types available.
+- The type of heart(s) you want to add/remove from a player. Send `health types` to get a list of health types available.
 - The amount of hearts to modify as a number. 1 will give 1 heart, 0.5 will give half a heart (if a heart can be halved). Using negative numbers will remove that many instead (doesn't cause damage).
 - 'coop' can be omitted for this command.
 ***
