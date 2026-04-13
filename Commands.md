@@ -19,7 +19,6 @@ Some universal terms used by commands:
 #### coop players <name> <player_index> <player_name>
 - Set the Global name used by modules for Custom Player Name. 
 
-
 #### coopgiveitem <item_id> <player_index> <active_slot> <use_twin>
 - Gives an item/trinket/card/pill to the chosen player index.
 - Setting use twin to true gives the item to a twin (i.e. Esau).
@@ -43,7 +42,7 @@ Some universal terms used by commands:
 #### coop health <player_index> <health_type> <health_amount>
 - Modify the health of a player.
 - The type of heart(s) you want to add/remove from a player. Send 'health types' to get a list of health types available.
-- The amount of hearts to modify as a number. 1 will give 1 heart, 0.5 will give half a heart (if a heart can be halved).
+- The amount of hearts to modify as a number. 1 will give 1 heart, 0.5 will give half a heart (if a heart can be halved). Using negative numbers will remove that many instead (doesn't cause damage).
 - 'coop' can be omitted for this command.
 
 #### coop revive <player_index> <revive_cost> <reviver_index>
