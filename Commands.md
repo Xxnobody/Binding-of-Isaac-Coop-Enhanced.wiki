@@ -19,16 +19,12 @@ Print data used by the mod and Commands.
 
 `coopgiveitem <item_id> <player_index> <active_slot> <use_twin> <twin_index>`
 Gives an item/trinket/card/pill to the chosen player index.
-- **<use_twin>**: Can be set as 'true' or 'false'. Setting to true gives the item to a twin instead (i.e. Esau).
-- **<twin_index>**: If <use_twin> is set to 'true', this number (starting at 1) denotes which twin is given the item.
 - Using 'coop giveitem' also works, but without autofill.
 ***
 
 `coopremoveitem <item_id> <player_index> <active_slot> <drop_item> <twin_index>`
 Removes an item/trinket/card/pill to the chosen player index.
-- Setting drop item to true causes an item pedestal, trinket, card, or pill to spawn after removal.
-- **<use_twin>**: Can be set as 'true' or 'false'. 
-- **<twin_index>**: Setting this to a number (starting at 1) denotes which twin has the item removed instead.
+- **<drop item>**: Can be set to 'true' or 'false'. Setting as true causes an item pedestal, trinket, card, or pill to spawn after removal.
 - Using 'coop removeitem' also works, but without autofill.
 ***
 
