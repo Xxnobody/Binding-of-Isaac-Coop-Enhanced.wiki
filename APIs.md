@@ -1,36 +1,119 @@
-There are several APIs in Co-op Enhanced that mods can take advantage of and hook into. Almost all data and functions in the mod are available to modders, but here is a list containing all functions and callbacks specifically made for that purpose.
+There are several APIs in Co-op Enhanced that mods can take advantage of and hook into. Almost all data and functions in the mod are available to modders, but here is a list containing all functions and callbacks specifically made for that purpose. All of these functions an callbacks can be found under the 'CoopEnhanced' mod global name.
 
+## Co-op Enhanced
+
+### Functions
+
+`Utils.GetScreenDimensions()`
+
+Returns a table containing three variables. {Min (Vector), Max (Vector), Center (Vector)}
+*** 
+
+`Utils.clampFlow(min, max, val, step)`
+
+clampOVERFlow or clampUNDERFlow. Takes a minimum and maximum value and changes the val by the step amount, flowing to the opposite end whenever the min/max is reached. (e.g. clampFlow(1, 3, 2, 2) returns 2, clampFlow(-2, 3, 3, 1) returns -2, etc)
+***
+
+`Utils.getTableIndex(tbl, val)`
+
+Returns the number index of a table entry or 0 if none is found.
+***
+
+`Utils.mergeTables(tbl1, tbl2)`
+
+Merges two tables. Identical keys are overwritten by tbl2.
+***
+
+`Utils.cloneTable(tbl)`
+
+Deep Clones a table and its values so that the original isn't edited later.
+***
+
+`Utils.shiftTable(tbl,step)`
+
+Shifts numbered "array" tables by the step amount. 
+***
+
+`Utils.printTable(var)`
+
+Prints a table line-by-line into the console. Useful for debugging.
+***
+
+`Utils.IsPauseMenuOpen()` `Utils.IsMCMenuOpen()` `Utils.IsDSSMenuOpen()`
+
+Checks if pause menu(s) are open. MCMenu = ModConfigMenu. DSSMenu = DeadSeaScrollsMenu.
+***
+
+`Utils.getHealthTypes()`
+
+Returns a table array of every health type available through CustomHealthAPI or Vanilla if CHAPI isn't found.
+***
+
+`Utils.cloneSprite(sprite,sprite_data)`
+
+Returns a cloned Sprite object with most of the big sprite variables copied. sprite_data is a table containing any/all of the following {Anm2 = "path to anm2 file", Animation = "Name of animation", Frame = number, Sheets = {Table containing spritesheets to replace. (e.g. [0] = "newspritesheet.png")}}
+***
+
+`Utils.ColorOpacity(color,opacity)`
+
+Returns the same Color object with the new opacity.
+***
+
+`Utils.ColorOpacity(color,opacity)`
+
+Returns the same Color object with the new opacity.
+***
+
+`Utils.ColorOpacity(color,opacity)`
+
+Returns the same Color object with the new opacity.
+***
+
+`Utils.ColorOpacity(color,opacity)`
+
+Returns the same Color object with the new opacity.
+***
+
+`Utils.ColorOpacity(color,opacity)`
+
+Returns the same Color object with the new opacity.
+***
+
+`Utils.ColorOpacity(color,opacity)`
+
+Returns the same Color object with the new opacity.
+***
 ## Co-op HUD
 To begin, a lot of incompatibilities with the Co-op Enhanced HUD can stem from the fact that it is required to hide the vanilla HUD for rendering. If your mod checks if the HUD is visible with 'Game():GetHUD():IsVisible()' or similar, then there will be issues with rendering. To fix this, simply add an additional check of 'CoopEnhanced.CoopHUD.IsVisible()'.
 
 ### Functions
 
-`CoopEnhanced.CoopHUD.getDataFromIndex(player_index)`
+`CoopHUD.getDataFromIndex(player_index)`
 
 Returns HUD player data table for the player using the specified player_index.
 ***
 
-`CoopEnhanced.CoopHUD.getDataFromController(controller_index)`
+`CoopHUD.getDataFromController(controller_index)`
 
 Returns HUD player data table for the Main player using the specified controller_index.
 ***
 
-`CoopEnhanced.CoopHUD.getDataFromEntity(player_entity)`
+`CoopHUD.getDataFromEntity(player_entity)`
 
 Returns HUD player data table for the player using the specified EntityPlayer.
 ***
 
-`CoopEnhanced.CoopHUD.IsPlayerJoining()`
+`CoopHUD.IsPlayerJoining()`
 
 Returns a boolean if a player has the Co-op Character select menu open.
 ***
 
-`CoopEnhanced.CoopHUD.getJoiningByController(controller_index)`
+`CoopHUD.getJoiningByController(controller_index)`
 
 Returns a table containing joining data for the player with the specified controller_index, or nil if no one is found. Table includes {Index = Number, Controller = Number, Selected = Number}
 ***
 
-`CoopEnhanced.CoopHUD.createBanner(name, description, banner_type, display_bottom_paper)`
+`CoopHUD.createBanner(name, description, banner_type, display_bottom_paper)`
 
 Display a banner on the HUD, only use if you want to display a banner streak *only* on the Coop HUD, otherwise the HUD will automatically get Banner data. banner_type enums can be found in the Enums tab. display_bottom_paper can be 'true'/'false', and sets if the bottom paper (like for curses) is displayed.
 ***
