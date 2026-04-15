@@ -8,7 +8,7 @@ Some universal terms used by commands:
 
 **<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print' command. Most of the time, omitting player index means it defaults to P1.
 
-**<player_type>**: Refers to the type of a player (i.e. Isaac, Cain, etc) as a number. ([See here](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
+**<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See here](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
 
 
 ## Main Commands
