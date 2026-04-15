@@ -1,3 +1,6 @@
+## Co-op Enhanced Enums
+
+
 ## Co-op HUD Enums
 #### CoopHUD.CardBack
 	Tarot = 0
