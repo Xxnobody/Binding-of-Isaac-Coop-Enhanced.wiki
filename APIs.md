@@ -4,6 +4,14 @@ There are several APIs in Co-op Enhanced that mods can take advantage of and hoo
 
 ### Functions
 
+`CoopEnhanced.AddCharacter(player_name,player_type,achievement,sprite)`
+Adds a modded character to the Coop Enhanced CharacterData table. Required for several mod functions to work properly with modded characters. 
+- player_name can be any string.
+- player_type must be a number and the player_type the character uses.
+- achievement is a number and is used to detect if the character is unlocked, (Can be set to a negative number to prevent the mod from detecting them normally, or set to nil to always be unlocked). 
+- sprite can either be a Sprite object or a table containing SpriteData to build a sprite. Anything that render's head sprites will use this.
+***
+
 `Utils.GetScreenDimensions()`
 
 Returns a table containing three variables. {Min (Vector), Max (Vector), Center (Vector)}
@@ -84,33 +92,150 @@ Returns a new Color with a Colorize trait.
 Returns a table array containing each color and opacity.
 ***
 
-`Utils.ConvertColorToTable(color,opacity)`
+`Utils.ConvertColorToFont(color,opacity)`
 
-Returns a table array containing each color and opacity.
+Returns a new KColor object using the color and opacity.
 ***
 
-`Utils.ConvertColorToTable(color,opacity)`
+`Utils.ConvertFontToColor(kcolor,opacity)`
 
-Returns a table array containing each color and opacity.
+Returns a new Color object using the kcolor and opacity.
 ***
 
-`Utils.ConvertColorToTable(color,opacity)`
+`Utils.GetColorByName(color_name)`
 
-Returns a table array containing each color and opacity.
+Returns a Coop Enhanced Color object based on the entered name (case insensitive).
 ***
 
-`Utils.ConvertColorToTable(color,opacity)`
+`Utils.GetColorIndexByName(color_name)`
 
-Returns a table array containing each color and opacity.
+Returns an index that can be used to get a Coop Enhanced Color table based on the entered name (case insensitive).
 ***
 
-`Utils.ConvertColorToTable(color,opacity)`
+`Utils.getUnlockedCharacters(no_mods,no_random)`
 
-Returns a table array containing each color and opacity.
+Returns a table array of CharacterData(s). no_mods when true skips adding modded characters. no_random when true doesn't add the random character select at the end.
 ***
 
+`Utils.getCharacterByType(player_type)`
 
+Returns a CharacterData(s) object, and it's index, based on the player type. Returns an empty table and -1 if none are found.
+***
 
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.GetPlayerID(player_entity)`
+
+Returns a Unique Identifier string of numbers based on a characters RNG set for the run. This number should theoretically not change during a run.
+***
+
+`Utils.getMainPlayers()`
+
+Returns an array table containing EntityPlayers who are not twins or sub-players. Returns an empty table if somehow there are no players.
+***
+
+`Utils.getMainPlayerIndex(player_entity)`
+
+Returns a player_index number based on the EntityPlayer. Twins will return their Main twin index. Returns 0 if not found.
+***
+
+`Utils.getMainTwin(player_entity)`
+
+Returns the first twin of the player_entity as an EntityPlayer and the player_index. Returns nil and 0 if nothing is found.
+***
+
+`Utils.getPlayerTwins(player_entity)`
+
+Returns a table of twins controlled by the player_entity as EntityPlayers. Returns an empty table if nothing is found.
+***
+
+`Utils.getMainPlayerByController(controller_index)`
+
+Returns a non twin player using the provided controller_index. Returns nil and 0 if nothing is found.
+***
+
+`Utils.getPlayersByController(controller_index)`
+
+Returns a table containing EntityPlayers using the provided controller_index (includes twins). Returns an empty table if none are found.
+***
+
+`Utils.getHeadSprite(sprite, player_entity, scale)`
+
+Returns the same head sprite with an updated frame and scale. Head sprites can be added with anm2 files 
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
+
+`Utils.getCharacterByName(player_name)`
+
+Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+***
 
 ## Co-op HUD
 To begin, a lot of incompatibilities with the Co-op Enhanced HUD can stem from the fact that it is required to hide the vanilla HUD for rendering. If your mod checks if the HUD is visible with 'Game():GetHUD():IsVisible()' or similar, then there will be issues with rendering. To fix this, simply add an additional check of 'CoopEnhanced.CoopHUD.IsVisible()'.
