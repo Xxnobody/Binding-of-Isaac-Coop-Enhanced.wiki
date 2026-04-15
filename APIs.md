@@ -36,7 +36,7 @@ Display a banner on the HUD, only use if you want to display a banner streak *on
 ***
 
 ### Callbacks
-`Callbacks.HUD_PLAYER_INIT' (player_index, player_data)
+`Callbacks.HUD_PLAYER_INIT` (player_index, player_data)
 - Fires once when a player is first initialized.
 
 `Callbacks.HUD_PRE_PLAYER_RENDER`
