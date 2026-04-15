@@ -74,8 +74,13 @@ Every module can have it's own specific sub-commands beyond just config. Here is
 
 Available module commands: `coop extras`, `coop hud`, `coop labels`, `coop marks`, `coop treasure`, `coop fixes`.
 
-`coop fixes backup <load/save> <player_index>`
-Either 'loads' or 'saves' a player backup used by the rejoin fix. 
+`coop fixes backup saves <player_index>`
+Saves a player backup used by the rejoin fix. 
+***
+
+`coop fixes backup load <player_index> <level_stage>`
+Loads a player backup used by the rejoin fix. 
+- **<level_stage>**: Set the floor to load the backup from ([See LevelStage](https://moddingofisaac.com/docs/rep/enums/LevelStage.html))
 ***
 
 `coop hud cache`
