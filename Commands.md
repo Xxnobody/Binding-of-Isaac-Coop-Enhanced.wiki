@@ -17,6 +17,11 @@ Print data used by the mod and Commands.
 - **<print_type>**: Can be several options, most of which are for debug purposes. 'players' prints data related to every player character (including twins).
 ***
 
+`coop name <config_type> <player_index> <player_name>`
+Set a custom name for a module (e.g. HUD, Labels, etc).
+- **<config_type>**: Can one of several options including 'global', 'treasure', 'labels', 'marks', or 'hud'.
+- **<player_name>**: Can be any string of characters/numbers.
+
 `coopgiveitem <item_id> <player_index> <active_slot> <use_twin> <twin_index>`
 Gives an item/trinket/card/pill to the chosen player index.
 - Using 'coop giveitem' also works, but without autofill.
@@ -50,3 +55,24 @@ Modify the health of a player.
 Revives dead players instantly.
 - **<revive_cost>**: Setting a revive cost only revives the player if you have enough money, and removes that amount of money. Setting this negative costs Red Heart Containers of another player starting with P1 or from the <reviver_index> instead.
 - 'coop' can be omitted for this command.
+
+
+## Config Commands
+Nearly every configurable option for Co-op Enhanced and it's modules can be edited or viewed via a command such as `coop config` or `coop hud config`. This is done through a recursive search of all config paths and comes with an autofill presentation as well. Showing config options under the 'coop' command can be enabled/disabled using the command `coop commands config (true/false)`. When typing a config command, autofill will list available config options and the type of variable it uses. It is recommended to use Mod Config Menu instead of commands for config options, only using commands if something is broken. To view a config option's setting, simply send the command without a value. (i.e. 'coop config modules CoopHUD' - prints a boolean (true/false))
+
+Sending 'reset' after a module config (i.e. 'coop hud config reset') will completely reset that module's config back to it's default values. Sending 'reset' instead of a variable for a config option does the same for that option only (i.e. 'coop config modules CoopHUD reset' sets the value to true).
+
+The different types of variables are as follows:
+ - **Boolean**: Can be either 'true' or 'false'.
+ - **Number**: Can be any number without characters.
+ - **String**: Can be any combination of numbers and characters without spaces (' ').
+ - **Vector**: Can be two whole integer numbers seperated by a space (' ').
+
+## Module Commands
+Every module can have it's own specific sub-commands beyond just config. Here is a quick list of every module command available.
+
+Available module commands: `coop extras`, `coop hud`, `coop labels`, `coop marks`, `coop treasure`, `coop fixes`.
+
+`coop fixes backup <load/save> <player_index>`
+Either 'loads' or 'saves' a player backup used by the rejoin fix. 
+***
