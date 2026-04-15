@@ -34,7 +34,7 @@ Removes an item/trinket/card/pill to the chosen player index.
 
 `coop changeplayer <player_type> <player_index>`
 Change characters instantly, like using The Clicker with no down sides. 
-- **<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See here for values](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
+- **<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See PlayerTypes](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
 - 'coop' can be omitted for this command.
 ***
 
