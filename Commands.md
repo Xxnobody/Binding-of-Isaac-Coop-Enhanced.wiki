@@ -76,3 +76,7 @@ Available module commands: `coop extras`, `coop hud`, `coop labels`, `coop marks
 `coop fixes backup <load/save> <player_index>`
 Either 'loads' or 'saves' a player backup used by the rejoin fix. 
 ***
+
+`coop hud cache`
+Clears the HUD cache of data, and forces a refresh. Useful if stale data is somehow stuck to the screen.
+***
