@@ -59,30 +59,59 @@ Returns a cloned Sprite object with most of the big sprite variables copied. spr
 Returns the same Color object with the new opacity.
 ***
 
-`Utils.ColorOpacity(color,opacity)`
+`Utils.FontOpacity(kcolor,opacity)`
 
-Returns the same Color object with the new opacity.
+Returns the same KColor object with the new opacity.
 ***
 
-`Utils.ColorOpacity(color,opacity)`
+`Utils.ColorBrighthness(color,brightness)`
 
-Returns the same Color object with the new opacity.
+Returns a new Color object with each color multiplied by brightness.
 ***
 
-`Utils.ColorOpacity(color,opacity)`
+`Utils.ColorShift(color,shift)`
 
-Returns the same Color object with the new opacity.
+Returns a new Color object with each RGB shifted using clampFlow.
 ***
 
-`Utils.ColorOpacity(color,opacity)`
+`Utils.ConvertColorToColorize(color,opacity,brightness,saturation)`
 
-Returns the same Color object with the new opacity.
+Returns a new Color with a Colorize trait.
 ***
 
-`Utils.ColorOpacity(color,opacity)`
+`Utils.ConvertColorToTable(color,opacity)`
 
-Returns the same Color object with the new opacity.
+Returns a table array containing each color and opacity.
 ***
+
+`Utils.ConvertColorToTable(color,opacity)`
+
+Returns a table array containing each color and opacity.
+***
+
+`Utils.ConvertColorToTable(color,opacity)`
+
+Returns a table array containing each color and opacity.
+***
+
+`Utils.ConvertColorToTable(color,opacity)`
+
+Returns a table array containing each color and opacity.
+***
+
+`Utils.ConvertColorToTable(color,opacity)`
+
+Returns a table array containing each color and opacity.
+***
+
+`Utils.ConvertColorToTable(color,opacity)`
+
+Returns a table array containing each color and opacity.
+***
+
+
+
+
 ## Co-op HUD
 To begin, a lot of incompatibilities with the Co-op Enhanced HUD can stem from the fact that it is required to hide the vanilla HUD for rendering. If your mod checks if the HUD is visible with 'Game():GetHUD():IsVisible()' or similar, then there will be issues with rendering. To fix this, simply add an additional check of 'CoopEnhanced.CoopHUD.IsVisible()'.
 
