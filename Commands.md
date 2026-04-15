@@ -31,20 +31,20 @@ Removes an item/trinket/card/pill to the chosen player index.
 ***
 
 `coop changeplayer <player_type> <player_index>`
-Change characters near instantly. 
+Change characters instantly, like using The Clicker with no down sides. 
 - 'coop' can be omitted for this command.
 ***
 
 `coop removeplayer <player_index>`
-Removes characters near instantly.
+Removes characters instantly.
 - Entering Player index 1 crashes the game.
 - 'coop' can be omitted for this command.
 ***
 
 `coop health <player_index> <health_type> <health_amount>`
 Modify the health of a player.
-- The type of heart(s) you want to add/remove from a player. Send `health types` to get a list of health types available.
-- The amount of hearts to modify as a number. 1 will give 1 heart, 0.5 will give half a heart (if a heart can be halved). Using negative numbers will remove that many instead (doesn't cause damage).
+- `<health_type>`: The type of heart(s) you want to add/remove from a player as a number. Send `health types` to get a list of health types available.
+- `<health_amount>`: The amount of hearts to modify as a number. 1 will give 1 heart, 0.5 will give half a heart (if the <health_type> can be halved). Using negative numbers will remove that many instead (doesn't cause damage).
 - 'coop' can be omitted for this command.
 ***
 
