@@ -3,7 +3,8 @@
 ### Enums
 
 ### Data Tables
-### **SpriteData** 
+**SpriteData** 
+
 Table used for various Sprite functions.
 - Anm2 (String): Path to a anm2 file.
 - Animation (String): Animation name.
