@@ -8,8 +8,6 @@ Some universal terms used by commands:
 
 **<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print' command. Most of the time, omitting player index means it defaults to P1.
 
-**<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See here](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
-
 
 ## Main Commands
 
@@ -32,19 +30,19 @@ Removes an item/trinket/card/pill to the chosen player index.
 
 `coop changeplayer <player_type> <player_index>`
 Change characters instantly, like using The Clicker with no down sides. 
+- **<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See here for values](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
 - 'coop' can be omitted for this command.
 ***
 
 `coop removeplayer <player_index>`
-Removes characters instantly.
-- Entering Player index 1 crashes the game.
+Removes characters instantly. NOTE: Using player index 1 crashes the game.
 - 'coop' can be omitted for this command.
 ***
 
 `coop health <player_index> <health_type> <health_amount>`
 Modify the health of a player.
-- `<health_type>`: The type of heart(s) you want to add/remove from a player as a number. Send `health types` to get a list of health types available.
-- `<health_amount>`: The amount of hearts to modify as a number. 1 will give 1 heart, 0.5 will give half a heart (if the <health_type> can be halved). Using negative numbers will remove that many instead (doesn't cause damage).
+- **<health_type>**: The type of heart(s) you want to add/remove from a player as a number. Send `health types` to get a list of health types available.
+- **<health_amount>**: The amount of hearts to modify as a number. 1 will give a full heart, 0.5 will give half a heart (if the <health_type> can be halved). Using negative numbers will remove that many instead (this doesn't cause damage).
 - 'coop' can be omitted for this command.
 ***
 
