@@ -38,26 +38,96 @@ Display a banner on the HUD, only use if you want to display a banner streak *on
 ### Callbacks
 `Callbacks.HUD_PLAYER_INIT` (player_index, player_data)
 - Fires once when a player is first initialized.
+***
 
-`Callbacks.HUD_PRE_PLAYER_RENDER`
-`Callbacks.HUD_POST_PLAYER_RENDER`
-`Callbacks.HUD_PRE_STATS_RENDER`
-`Callbacks.HUD_PRE_ACTIVE_RENDER`
-`Callbacks.HUD_PRE_POCKET_RENDER`
-`Callbacks.HUD_PRE_TRINKET_RENDER`
-`Callbacks.HUD_PRE_INVENTORY_RENDER`
-`Callbacks.HUD_PRE_PASSIVE_RENDER`
-`Callbacks.HUD_PRE_LABEL_RENDER`
-`Callbacks.HUD_PRE_HEALTH_RENDER`
-`Callbacks.HUD_PRE_MISC_RENDER`
-`Callbacks.HUD_PRE_BANNER_RENDER`
-`Callbacks.HUD_PRE_TIMER_RENDER`
-`Callbacks.HUD_POST_STATS_UPDATE`
-`Callbacks.HUD_POST_ACTIVE_UPDATE`
-`Callbacks.HUD_POST_POCKET_UPDATE`
-`Callbacks.HUD_POST_TRINKET_UPDATE`
-`Callbacks.HUD_POST_INVENTORY_UPDATE`
-`Callbacks.HUD_POST_PASSIVE_UPDATE`
-`Callbacks.HUD_POST_LABEL_UPDATE`
-`Callbacks.HUD_POST_HEALTH_UPDATE`
-`Callbacks.HUD_POST_MISC_UPDATE`
+`Callbacks.HUD_PRE_COOP_MENU_RENDER` (joining_data, unlocked_characters)
+- Fires every frame before rendering a Coop player select menu. 
+***
+
+`Callbacks.HUD_PRE_PLAYER_RENDER` (player_index, player_data)
+- Fires every frame before any other rendering/updating is performed. 
+***
+
+`Callbacks.HUD_POST_PLAYER_RENDER` (player_index, player_data)
+- Fires every frame after all rendering/updates have finished.
+***
+
+`Callbacks.HUD_PRE_STATS_RENDER` (player_index, stats_data)
+- Fires every frame before stats are rendered for the player. This also includes deal chances.
+***
+
+`Callbacks.HUD_PRE_ACTIVE_RENDER` (player_index, active_data)
+- Fires every frame before rendering active items.
+***
+
+`Callbacks.HUD_PRE_POCKET_RENDER` (player_index, pocket_data)
+- Fires every frame before rendering pocket items.
+***
+
+`Callbacks.HUD_PRE_TRINKET_RENDER` (player_index, trinket_data)
+- Fires every frame before rendering trinket items.
+***
+
+`Callbacks.HUD_PRE_INVENTORY_RENDER` (player_index, inventory_data)
+- Fires every frame before rendering crafting and special inventories.
+***
+
+`Callbacks.HUD_PRE_PASSIVE_RENDER` (player_index, passive_data)
+- Fires every frame before rendering passive items.
+***
+
+`Callbacks.HUD_PRE_LABEL_RENDER` (player_index, label_data)
+- Fires every frame before rendering names/heads.
+***
+
+`Callbacks.HUD_PRE_HEALTH_RENDER` (player_index, health_data)
+- Fires every frame before rendering the health bar.
+***
+
+`Callbacks.HUD_PRE_MISC_RENDER` (misc_data)
+- Fires every frame before rendering misc elements (i.e. Coins, Difficulty, Waves, etc).
+***
+
+`Callbacks.HUD_PRE_BANNER_RENDER` (banner_data)
+- Fires every frame before rendering a banner. If data is inserted in the correct table format a banner will then render.
+***
+
+`Callbacks.HUD_PRE_TIMER_RENDER` (timer_data)
+- Fires every frame before the timer is rendered.
+***
+
+`Callbacks.HUD_POST_STATS_UPDATE` (player_index, stats_data)
+- Fires when stats data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_ACTIVE_UPDATE` (player_index, active_data)
+- Fires when active data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_POCKET_UPDATE` (player_index, pocket_data)
+- Fires when pocket data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_TRINKET_UPDATE` (player_index, trinket_data)
+- Fires when trinket data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_INVENTORY_UPDATE` (player_index, inventory_data)
+- Fires when crafting and special inventory data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_PASSIVE_UPDATE` (player_index, passive_data)
+- Fires when passive data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_LABEL_UPDATE` (player_index, label_data)
+- Fires when label data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_HEALTH_UPDATE` (player_index, health_data)
+- Fires when health data is refreshed (tied to refresh rate).
+***
+
+`Callbacks.HUD_POST_MISC_UPDATE` (misc_data)
+- Fires when misc data is refreshed (tied to refresh rate).
+***
