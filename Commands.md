@@ -20,7 +20,7 @@ Print data used by the mod and Commands.
 `coop name <config_type> <player_index> <player_name>`
 Set a custom name for a module (e.g. HUD, Labels, etc).
 - **<config_type>**: Can one of several options including 'global', 'treasure', 'labels', 'marks', or 'hud'.
-- **<player_name>**: Can be any string of characters/numbers.
+- **<player_name>**: Can be any string of characters/numbers. Spaces and special characters are allowed.
 
 `coopgiveitem <item_id> <player_index> <active_slot> <use_twin> <twin_index>`
 Gives an item/trinket/card/pill to the chosen player index.
