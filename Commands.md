@@ -6,29 +6,30 @@ Some universal terms used by commands:
 
 **<item_id>**: Refers to a letter and number used to specify a collectible/trinket/card/pill id (i.e. c118, t39, etc). Collectibles (items) use the letter 'c' and a type ([See CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html)). Trinkets use 't' and a type ([See TrinketTypes](https://moddingofisaac.com/docs/rep/enums/TrinketType.html)). Cards use the letter 'k' and a card id ([See Cards](https://moddingofisaac.com/docs/rep/enums/Card.html)). Pills use a 'p' and a pill color ([See PillColors](https://moddingofisaac.com/docs/rep/enums/PillColor.html)).
 
-**<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop players print' command. Most of the time, omitting player index means it defaults to P1.
+**<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print players' command. Most of the time, omitting player index means it defaults to P1.
+**<twin_index>**: Refers to the index of a player (i.e. Esau) as a number, and can be found under player index printout data. Omitting twin index means it defaults to player index.
 
 
 ## Main Commands
 
-`coop players print <print_type>`
-Print player data used by the mod and Commands. 
-- **<print_type>**: Can be either 'all' or 'main'. 'all' prints every character including twins (e.g. Esau), 'main' only prints main players and excludes twins.
+`coop print <print_type>`
+Print data used by the mod and Commands. 
+- **<print_type>**: Can be several options, most of which are for debug purposes. 'players' prints data related to every player character (including twins).
 ***
 
 `coopgiveitem <item_id> <player_index> <active_slot> <use_twin> <twin_index>`
 Gives an item/trinket/card/pill to the chosen player index.
 - **<use_twin>**: Can be set as 'true' or 'false'. Setting to true gives the item to a twin instead (i.e. Esau).
 - **<twin_index>**: If <use_twin> is set to 'true', this number (starting at 1) denotes which twin is given the item.
-- Using coop giveitem also works, but without autofill.
+- Using 'coop giveitem' also works, but without autofill.
 ***
 
-`coopremoveitem <item_id> <player_index> <active_slot> <drop_item> <use_twin>`
+`coopremoveitem <item_id> <player_index> <active_slot> <drop_item> <twin_index>`
 Removes an item/trinket/card/pill to the chosen player index.
 - Setting drop item to true causes an item pedestal, trinket, card, or pill to spawn after removal.
-- **<use_twin>**: Can be set as 'true' or 'false'. Setting to true removes the item from a twin instead (i.e. Esau).
-- **<twin_index>**: If <use_twin> is set to 'true', this number (starting at 1) denotes which twin has the item removed.
-- Using coop removeitem also works, but without autofill.
+- **<use_twin>**: Can be set as 'true' or 'false'. 
+- **<twin_index>**: Setting this to a number (starting at 1) denotes which twin has the item removed instead.
+- Using 'coop removeitem' also works, but without autofill.
 ***
 
 `coop changeplayer <player_type> <player_index>`
