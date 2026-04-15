@@ -147,6 +147,11 @@ Returns a player_index number based on the EntityPlayer. Twins will return their
 Returns the first twin of the player_entity as an EntityPlayer and the player_index. Returns nil and 0 if nothing is found.
 ***
 
+`Utils.isMainTwin(player_entity)`
+
+Returns true if the player_entity is controlled by another character.
+***
+
 `Utils.getPlayerTwins(player_entity)`
 
 Returns a table of twins controlled by the player_entity as EntityPlayers. Returns an empty table if nothing is found.
@@ -167,74 +172,104 @@ Returns a table containing EntityPlayers using the provided controller_index (in
 Returns the same head sprite with an updated frame and scale. Head sprites can be added with anm2 files 
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsTwin(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if player_entity type is normally a twin.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsBaby(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the player_entity is a coop baby.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsIllusion(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if IllusionAPI is found and the player_entity is an illusory copy. IllusionAPI can be found in mods such as "Restored Hearts".
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsLost(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the player_entity type is The Lost or Tainted Lost.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsForgotten(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the player_entity type is The Forgotten.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsKeeper(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the player_entity type is The Keeper or Tainted Keeper.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsTemporary(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the character is temporary. (e.g. Strawman, Illussion Copy, etc)
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.IsTainted(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the player_entity type is a tainted version.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.HasInventory(player_entity)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the player_entity type has a special/crafting inventory.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.AnyoneIsNotPlayerType(player_type)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if a player is not the specified player_type.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.GetDevilPrice(player_entity,player_health,collectible_type)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns a Price number calculated using player_type, player_health, collectibles owned, and the collectible_type. Auto-calculates Keeper prices, Blue Baby prices, and more.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.CanPayPrice(player_entity,price)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns true if the character meets the prerequisite price provided. Price can be negative for devil heart cost.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.GetRoomID()`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns a string Room ID usable for room identification.
 ***
 
-`Utils.getCharacterByName(player_name)`
+`Utils.FindGridsInRadius(position,radius,grid_type)`
 
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
+Returns a table of EntityGrids in a radial circle around the provided position. Adding grid_type filters for only that specific GridEntityType.
+***
+
+`Utils.IsGridTypeRemovable(grid_type)`
+
+Returns true if the specific GridEntityType isn't a permanent fixture.
+***
+
+`Utils.CheckGridIndex(room,grid_index)`
+
+Returns true if the provided grid_index in the room is empty/free of entities.
+***
+
+`Utils.GetGridTile(grid_index)`
+
+Returns a table array of the column and row of the provided grid_index. Usable with Repentagon's Room:GetGridIndexByTile().
+***
+
+`Utils.GetSafeSpawnEntity(spawn_pos)`
+
+Returns an EntityNPC (Gaper) with no AI that is invisible. Useful for getting Pathfinder to locate paths.
+***
+
+`Utils.CheckSafeSpawnPosition(start_pos, target_pos)`
+
+Returns true if the target_pos (Vector) is accessible to the start_pos (Vector) without flight or other items and has no entities blocking the way.
+***
+
+`Utils.GetSafeSpawnPosition(start_pos, target_pos, grid_steps)`
+
+Returns a Vector with a safe position for spawning entities. grid_steps is a table consisting of 3 values: {X,Y,Initial}. This will check in a grid search pattern moving X step then Y step until the room edge is reached. Initial can be 1 or 2, where using 2 uses Y then X instead. Returns the start_pos if no safe_pos is found.
 ***
 
 ## Co-op HUD
