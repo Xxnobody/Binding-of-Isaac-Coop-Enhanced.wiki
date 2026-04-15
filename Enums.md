@@ -1,5 +1,5 @@
 ## Co-op HUD Enums
-CoopHUD.CardBack
+#### CoopHUD.CardBack
 	Tarot = 0
 	Suit = 1
 	Reverse = 2
@@ -10,7 +10,7 @@ CoopHUD.CardBack
 	Magic = 7
 	UNO = 8
 
-CoopHUD.StatType
+#### CoopHUD.StatType
 	SPEED = 0
 	FIRE_DELAY = 1
 	DAMAGE = 2
@@ -25,7 +25,7 @@ CoopHUD.StatType
 	LIBRARY = 11
 	NUMBER = 12
 
-CoopHUD.MiscType
+#### CoopHUD.MiscType
 	COIN = 0
 	KEY = 1
 	BOMB = 2
@@ -44,7 +44,7 @@ CoopHUD.MiscType
 	RED_HEART = 15
 	POOP = 16
 
-CoopHUD.BannerType
+#### CoopHUD.BannerType
 	FLOOR = 0
 	ITEM = 1
 	FORTUNE = 2
