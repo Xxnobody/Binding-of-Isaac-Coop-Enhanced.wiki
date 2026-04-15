@@ -13,14 +13,14 @@ Table used for various Sprite functions.
 
 ## Co-op HUD Enums
 #### CoopHUD.CardBack
-	Tarot = 0
-	Suit = 1
-	Reverse = 2
-	Humanity = 3
-	Credit = 4
-	Holy = 5
-	Monopoly = 6
-	Magic = 7
+	TAROT = 0
+	SUIT = 1
+	REVERSE = 2
+	HUMANITY = 3
+	CREDIT = 4
+	HOLY = 5
+	MONOPOLY = 6
+	MAGIC = 7
 	UNO = 8
 
 #### CoopHUD.StatType
