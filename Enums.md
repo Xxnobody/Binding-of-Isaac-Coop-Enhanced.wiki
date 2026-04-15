@@ -1,5 +1,14 @@
-## Co-op Enhanced Enums
+## Co-op Enhanced
 
+### Enums
+
+### Data Tables
+### **SpriteData** 
+Table used for various Sprite functions.
+- Anm2 (String): Path to a anm2 file.
+- Animation (String): Animation name.
+- Frame (Number): Animation frame.
+- Sheets (Table): A table array that can start at [0] containing Paths to sprite png files (Strings).
 
 ## Co-op HUD Enums
 #### CoopHUD.CardBack
