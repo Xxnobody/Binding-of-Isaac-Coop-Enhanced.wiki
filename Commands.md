@@ -80,7 +80,7 @@ Saves a player backup used by the rejoin fix.
 
 `coop fixes backup load <player_index> <level_stage>`
 Loads a player backup used by the rejoin fix. 
-- **<level_stage>**: Set the floor to load the backup from ([See LevelStage](https://moddingofisaac.com/docs/rep/enums/LevelStage.html))
+- **<level_stage>**: Set the floor to load the backup from as a number ([See LevelStage](https://moddingofisaac.com/docs/rep/enums/LevelStage.html)).
 ***
 
 `coop hud cache`
