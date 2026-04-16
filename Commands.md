@@ -45,7 +45,7 @@ Removes players instantly without death. NOTE: Using player index 1 crashes the 
 - 'coop' can be omitted for this command.
 ***
 
-`coop health <player_index> <health_type> <health_amount>`
+`coop health <player_index> <health_type> <health_amount> <twin_index>`
 Modify the health of a player.
 - **<health_type>**: The type of heart(s) you want to add/remove from a player as a number. Send `health types` to get a list of health types available.
 - **<health_amount>**: The amount of hearts to modify as a number. 1 will give a full heart, 0.5 will give half a heart (if the <health_type> can be halved). Using negative numbers will remove that many instead (this doesn't cause damage).
