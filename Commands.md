@@ -6,7 +6,7 @@ Some universal terms used by commands:
 
 **<item_id>**: Refers to a letter and number combination used to specify a collectible/trinket/card/pill id (i.e. c118, t39, etc). Collectibles (items) use the letter 'c' and a type ([See CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html)). Trinkets use 't' and a type ([See TrinketTypes](https://moddingofisaac.com/docs/rep/enums/TrinketType.html)). Cards use the letter 'k' and a card id ([See Cards](https://moddingofisaac.com/docs/rep/enums/Card.html)). Pills use a 'p' and a pill color ([See PillColors](https://moddingofisaac.com/docs/rep/enums/PillColor.html)).
 
-**<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print players' command. Most of the time, omitting player index means it defaults to P1.
+**<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print players' command. Most of the time, omitting player index means it defaults to 1.
 **<twin_index>**: Refers to the index of a player (i.e. Esau) as a number (starting at 1), and can be found under player index printout data. Omitting twin index means it defaults to player index.
 
 
