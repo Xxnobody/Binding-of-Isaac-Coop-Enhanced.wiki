@@ -47,7 +47,7 @@ Removes players instantly without death. NOTE: Using player index 1 crashes the 
 ***
 
 `coop controller <player_index> <controller_index> <twin_index>`
-Change the controller index of the designated player.
+Change the controller index of the designated player. This can allow for one player to control multiple other players like twins.
 - **<controller_index>**: A number (starting at 0).
 - 'coop' can be omitted for this command.
 ***
