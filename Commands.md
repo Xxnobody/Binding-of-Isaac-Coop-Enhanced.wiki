@@ -7,6 +7,7 @@ Some universal terms used by commands:
 **<item_id>**: Refers to a letter and number combination used to specify a collectible/trinket/card/pill id (i.e. c118, t39, etc). Collectibles (items) use the letter 'c' and a type ([See CollectibleTypes](https://moddingofisaac.com/docs/rep/enums/CollectibleType.html)). Trinkets use 't' and a type ([See TrinketTypes](https://moddingofisaac.com/docs/rep/enums/TrinketType.html)). Cards use the letter 'k' and a card id ([See Cards](https://moddingofisaac.com/docs/rep/enums/Card.html)). Pills use a 'p' and a pill color ([See PillColors](https://moddingofisaac.com/docs/rep/enums/PillColor.html)).
 
 **<player_index>**: Refers to the index of a player (i.e. P1, P2, etc) as a number. Indexes can be gotten with the 'coop print players' command. Most of the time, omitting player index means it defaults to 1.
+
 **<twin_index>**: Refers to the index of a player (i.e. Esau) as a number (starting at 1), and can be found under player index printout data. Omitting twin index means it defaults to player index.
 
 
@@ -23,7 +24,7 @@ Set a custom name for a module (e.g. HUD, Labels, etc).
 - **<player_name>**: Can be any string of characters/numbers. Spaces and special characters are allowed.
 ***
 
-`coopgiveitem <item_id> <player_index> <active_slot> <use_twin> <twin_index>`
+`coopgiveitem <item_id> <player_index> <active_slot> <twin_index>`
 Gives an item/trinket/card/pill to the chosen player index.
 - Using 'coop giveitem' also works, but without autofill.
 ***
@@ -34,13 +35,13 @@ Removes an item/trinket/card/pill to the chosen player index.
 - Using 'coop removeitem' also works, but without autofill.
 ***
 
-`coop changeplayer <player_type> <player_index>`
+`coop changeplayer <player_type> <player_index> <twin_index>`
 Change characters instantly, like using The Clicker with no down sides. 
 - **<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See PlayerTypes](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
 - 'coop' can be omitted for this command.
 ***
 
-`coop removeplayer <player_index>`
+`coop removeplayer <player_index> <twin_index>`
 Removes players instantly without death. NOTE: Using player index 1 crashes the game.
 - 'coop' can be omitted for this command.
 ***
@@ -67,7 +68,7 @@ The different types of variables are as follows:
  - **Boolean**: Can be either 'true' or 'false'.
  - **Number**: Can be any number without characters.
  - **String**: Can be any combination of numbers and characters without spaces (' ').
- - **Vector**: Can be two whole integer numbers seperated by a space (' ').
+ - **Vector**: Can be two whole integer numbers separated by a space (' ').
 
 ## Module Commands
 Every module can have it's own specific sub-commands beyond just config. Here is a quick list of every module command available.
