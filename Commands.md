@@ -46,6 +46,15 @@ Removes players instantly without death. NOTE: Using player index 1 crashes the 
 - 'coop' can be omitted for this command.
 ***
 
+`coop controller <player_index> <controller_index> <twin_index>`
+Change the controller index of the designated player.
+- **<controller_index>**: A number (starting at 0).
+- 'coop' can be omitted for this command.
+
+`coop kill <player_index> <twin_index>`
+Kill the specified player.
+- 'coop' can be omitted for this command.
+
 `coop health <player_index> <health_type> <health_amount> <twin_index>`
 Modify the health of a player.
 - **<health_type>**: The type of heart(s) you want to add/remove from a player as a number. Send `health types` to get a list of health types available.
