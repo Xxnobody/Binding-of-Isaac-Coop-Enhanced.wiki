@@ -224,57 +224,92 @@ Returns a CharacterData entry index (or -1) using a player name (case sensitive)
 Returns a table array of CharacterData(s). no_mods when true skips adding modded characters. no_random when true doesn't add the random character select at the end.
 ***
 
-
-
-
+### Player Utilitites
 `Utils.GetPlayerID(player_entity)`
 
 Returns a Unique Identifier string of numbers based on a characters RNG set for the run. This number should theoretically not change during a run.
 ***
 
-`Utils.getMainPlayers()`
+`Utils.GetPlayerID(player_id)`
+
+Returns an EntityPlayer found by using the entered Unique Identifier string.
+***
+
+`Utils.GetMainPlayers()`
 
 Returns an array table containing EntityPlayers who are not twins or sub-players. Returns an empty table if somehow there are no players.
 ***
 
-`Utils.getMainPlayerIndex(player_entity)`
+`Utils.GetMainPlayerIndex(player_entity)`
 
 Returns a player_index number based on the EntityPlayer. Twins will return their Main twin index. Returns 0 if not found.
 ***
 
-`Utils.getMainTwin(player_entity)`
+`Utils.GetMainPlayerByIndex(player_index)`
+
+Returns a main non-twin EntityPlayer based on player index (1-4). Twins will return their Main twin index. Returns nil if not found.
+***
+
+`Utils.GetMainTwin(player_entity)`
 
 Returns the first twin of the player_entity as an EntityPlayer and the player_index. Returns nil and 0 if nothing is found.
 ***
 
-`Utils.isMainTwin(player_entity)`
+`Utils.IsMainTwin(player_entity)`
 
-Returns true if the player_entity is controlled by another character.
+Returns true if the player_entity is controlled by another character and shares a controller index.
 ***
 
-`Utils.getPlayerTwins(player_entity)`
+`Utils.GetPlayerTwins(player_entity)`
 
 Returns a table of twins controlled by the player_entity as EntityPlayers. Returns an empty table if nothing is found.
 ***
 
-`Utils.getMainPlayerByController(controller_index)`
+`Utils.GetMainPlayerByController(controller_index)`
 
 Returns a non twin player using the provided controller_index. Returns nil and 0 if nothing is found.
 ***
 
-`Utils.getPlayersByController(controller_index)`
+`Utils.GetPlayerByController(controller_index)`
+
+Returns an EntityPlayer using the provided controller_index. Returns an empty table if none are found.
+***
+
+`Utils.GetPlayersByController(controller_index)`
 
 Returns a table containing EntityPlayers using the provided controller_index (includes twins). Returns an empty table if none are found.
 ***
 
-`Utils.getHeadSprite(sprite, player_entity, scale)`
+`Utils.GetPlayerName(player_entity, player_index, name_type, custom_name, full_tainted)`
 
-Returns the same head sprite with an updated frame and scale. Head sprites can be added with anm2 files 
+Returns a character's proper name based on entered values.
 ***
 
-`Utils.IsTwin(player_entity)`
+`Utils.GetHeadSprite(sprite, player_entity, player_type)`
 
-Returns true if player_entity type is normally a twin.
+Returns the same head sprite used for the Coop Character Select Wheel. Requires either an EntityPlayer or a PlayerType.
+***
+
+`Utils.GetPrice(player_entity,player_health,collectible_type,isDevil)`
+
+Returns a Price number calculated using player_type, player_health, collectible_type, and isDevil sets whether it costs hearts or money. Auto-calculates Keeper prices, Blue Baby prices, and more.
+- Player health is the number of red heart containers to base the price on. 1 unit equals 1 full heart.
+***
+
+`Utils.CanPayPrice(player_entity,price)`
+
+Returns true if the character meets the prerequisite price provided. Price can be negative for devil heart cost.
+***
+
+`Utils.IsPlayerDying(player_entity)`
+
+Returns true if player_entity is currently using the death animation.
+***
+
+### Player Type Functions
+`Utils.IsPlayerType(entity)`
+
+Returns true if entity is a player and of the entered player_type.
 ***
 
 `Utils.IsBaby(player_entity)`
@@ -287,29 +322,39 @@ Returns true if the player_entity is a coop baby.
 Returns true if IllusionAPI is found and the player_entity is an illusory copy. IllusionAPI can be found in mods such as "Restored Hearts".
 ***
 
-`Utils.IsLost(player_entity)`
+`Utils.IsTemporary(player_entity)`
+
+Returns true if the player_entity is temporary. (e.g. Strawman, Illussion Copy, etc)
+***
+
+`Utils.HasTwin(player_type)`
+
+Returns true if player_type normally has a twin.
+***
+
+`Utils.IsTwin(player_type)`
+
+Returns true if player_type is normally a twin/sub-player.
+***
+
+`Utils.IsTainted(player_type)`
+
+Returns true if the player_entity type is a tainted version.
+***
+
+`Utils.IsLost(player_type)`
 
 Returns true if the player_entity type is The Lost or Tainted Lost.
 ***
 
-`Utils.IsForgotten(player_entity)`
+`Utils.IsForgotten(player_type)`
 
 Returns true if the player_entity type is The Forgotten.
 ***
 
-`Utils.IsKeeper(player_entity)`
+`Utils.IsKeeper(player_type)`
 
 Returns true if the player_entity type is The Keeper or Tainted Keeper.
-***
-
-`Utils.IsTemporary(player_entity)`
-
-Returns true if the character is temporary. (e.g. Strawman, Illussion Copy, etc)
-***
-
-`Utils.IsTainted(player_entity)`
-
-Returns true if the player_entity type is a tainted version.
 ***
 
 `Utils.HasInventory(player_entity)`
@@ -317,20 +362,7 @@ Returns true if the player_entity type is a tainted version.
 Returns true if the player_entity type has a special/crafting inventory.
 ***
 
-`Utils.AnyoneIsNotPlayerType(player_type)`
-
-Returns true if a player is not the specified player_type.
-***
-
-`Utils.GetDevilPrice(player_entity,player_health,collectible_type)`
-
-Returns a Price number calculated using player_type, player_health, collectibles owned, and the collectible_type. Auto-calculates Keeper prices, Blue Baby prices, and more.
-***
-
-`Utils.CanPayPrice(player_entity,price)`
-
-Returns true if the character meets the prerequisite price provided. Price can be negative for devil heart cost.
-***
+### Room Functions
 
 `Utils.GetRoomID()`
 
