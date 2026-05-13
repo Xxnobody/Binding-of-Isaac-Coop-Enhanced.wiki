@@ -4,18 +4,22 @@ There are several APIs in Co-op Enhanced that mods can take advantage of and hoo
 
 ### Utility Functions
 `Utils.GetScreenDimensions()`
+
 Returns a table containing three variables. {Min (Vector), Max (Vector), Center (Vector)}
 *** 
 
 `Utils.encodeData(data)`
+
 Encodes data into a json string, but works with Vectors and layered tables.
 ***
 
 `Utils.decodeData(data)`
+
 Decodes data from a json string back into tables.
 ***
 
 `Utils.GetLocalizedString(category, input, language)`
+
 Localizes a text entry based on category and language.
 - Category can be any of the XML categories as a string (case sensitive) [See Categories](https://moddingofisaac.com/docs/rep/xml/XMLFiledocumentation.html)
 - Input is a string to be localized. If input does not have '#' as the first character it will attempt to format the input instead.
@@ -23,6 +27,7 @@ Localizes a text entry based on category and language.
 ***
 
 `Utils.clampFlow(min, max, val, step)`
+
 clampOVERFlow or clampUNDERFlow. Takes a minimum and maximum value and changes the val by the step amount, flowing to the opposite end whenever the min/max is reached. (e.g. clampFlow(1, 3, 2, 2) returns 2, clampFlow(-2, 3, 3, 1) returns -2, etc)
 ***
 
@@ -31,86 +36,45 @@ clampOVERFlow or clampUNDERFlow. Takes a minimum and maximum value and changes t
 Returns the number index of a table entry or 0 if none is found.
 ***
 
-`Utils.mergeTables(tbl1, tbl2)`
+`Utils.MergeTables(default, new_data, use_nil)`
 
-Merges two tables. Identical keys are overwritten by tbl2.
+Merges two tables. Overwrites data in the default table with new_data if the types are the same, otherwise default is used for that data point. When use_nil is set to true, it will also iterate the new data and add any values not in default.
 ***
 
-`Utils.cloneTable(tbl)`
-
-Deep Clones a table and its values so that the original isn't edited later.
-***
-
-`Utils.shiftTable(tbl,step)`
+`Utils.ShiftTable(tbl,step)`
 
 Shifts numbered "array" tables by the step amount. 
 ***
 
-`Utils.printTable(var)`
+`Utils.Clone(obj)`
 
-Prints a table line-by-line into the console. Useful for debugging.
+Deep Clones a table and its values so that the original isn't edited later.
 ***
 
-### Character Functions
-`Utils.AddCharacter(player_name,player_type,achievement,hidden,tainted,parent,sprite)`
-Adds a modded character to the Coop Enhanced CharacterData table. Required for several mod functions to work properly with modded characters. 
-- player_name can be any string.
-- player_type must be a number and the player_type the character uses.
-- achievement is a number and is used to detect if the character is unlocked, (Can be set to a negative number to prevent the mod from detecting them normally, or set to nil to always be unlocked). 
-- hidden can be true/false and sets whether the character shows up in any Character Select menus.
-- tainted can be true/false and denotes whether the character is tainted.
-- parent can be a number and links the characters as a twin/tainted to a player type.
-- sprite can either be a Sprite object or a table containing SpriteData to build a sprite. Anything that render's head sprites will use this.
+`Utils.CloneSprite(sprite,sprite_data)`
+
+Deep Clones a sprite and its values so that the original isn't edited later.
+- sprite_data is a SpriteData table and overwrites any of the Sprite values.
 ***
 
-`Utils.EditCharacter(character_search,edits)`
-Edit an existing CharacterData entry with another table. This recursively replaces data.
-- Character_search can be a Name (string) or a PlayerType (number), and is used to dictate which character you are editing.
-- Edits must use the same data structure as a CharacterData table.
+`Utils.Stringify(var)`
+
+Converts any table/vector/sprite into a string for printing and saving.
 ***
 
-`Utils.RemoveCharacter(character_search,remove_subcharacters)`
-Use to remove a CharacterData entry.
-- Character_search can be a Name (string) or a PlayerType (number), and is used to dictate which character you are editing.
-- remove_subcharacters can be true/false and sets whether to search and remove any other characters that have this character as a parent.
-***
-
-`Utils.GetCharacterByType(player_type)`
-Returns a CharacterData entry (or nil) using a player type.
-***
-
-`Utils.GetCharacterByName(player_name)`
-Returns a CharacterData entry (or nil) using a player name (case sensitive).
-***
-
-`Utils.GetCharacterIndexByType(player_type)`
-Returns a CharacterData entry index (or -1) using a player type.
-***
-
-`Utils.GetCharacterByName(player_name)`
-Returns a CharacterData entry index (or -1) using a player name (case sensitive).
-***
-
-`Utils.getUnlockedCharacters(no_mods,no_random)`
-
-Returns a table array of CharacterData(s). no_mods when true skips adding modded characters. no_random when true doesn't add the random character select at the end.
-***
-
+### Game Functions
 
 `Utils.IsPauseMenuOpen()` `Utils.IsMCMenuOpen()` `Utils.IsDSSMenuOpen()`
 
 Checks if pause menu(s) are open. MCMenu = ModConfigMenu. DSSMenu = DeadSeaScrollsMenu.
 ***
 
-`Utils.getHealthTypes()`
+`Utils.GetHealthTypes()`
 
 Returns a table array of every health type available through CustomHealthAPI or Vanilla if CHAPI isn't found.
 ***
 
-`Utils.cloneSprite(sprite,sprite_data)`
-
-Returns a cloned Sprite object with most of the big sprite variables copied. sprite_data is a table containing any/all of the following {Anm2 = "path to anm2 file", Animation = "Name of animation", Frame = number, Sheets = {Table containing spritesheets to replace. (e.g. [0] = "newspritesheet.png")}}
-***
+### Color Functions
 
 `Utils.ColorOpacity(color,opacity)`
 
@@ -161,6 +125,81 @@ Returns a Coop Enhanced Color object based on the entered name (case insensitive
 
 Returns an index that can be used to get a Coop Enhanced Color table based on the entered name (case insensitive).
 ***
+
+### Player Manager Functions
+Functions that are identical to REPENTOGON's functions but for non-REPENTOGON installations so that certain things are universal.
+
+`Utils.GetPlayers()`
+
+Returns a table containing every EntityPlayer in the game.
+***
+
+`Utils.GetPlayers()`
+
+Returns a table containing every EntityPlayer in the game.
+***
+
+`Utils.GetPlayers()`
+
+Returns a table containing every EntityPlayer in the game.
+***
+
+`Utils.GetPlayers()`
+
+Returns a table containing every EntityPlayer in the game.
+***
+
+`Utils.GetPlayers()`
+
+Returns a table containing every EntityPlayer in the game.
+***
+### Character Functions
+`Utils.AddCharacter(player_name,player_type,achievement,hidden,tainted,parent,sprite)`
+Adds a modded character to the Coop Enhanced CharacterData table. Required for several mod functions to work properly with modded characters. 
+- player_name can be any string.
+- player_type must be a number and the player_type the character uses.
+- achievement is a number and is used to detect if the character is unlocked, (Can be set to a negative number to prevent the mod from detecting them normally, or set to nil to always be unlocked). 
+- hidden can be true/false and sets whether the character shows up in any Character Select menus.
+- tainted can be true/false and denotes whether the character is tainted.
+- parent can be a number and links the characters as a twin/tainted to a player type.
+- sprite can either be a Sprite object or a table containing SpriteData to build a sprite. Anything that render's head sprites will use this.
+***
+
+`Utils.EditCharacter(character_search,edits)`
+Edit an existing CharacterData entry with another table. This recursively replaces data.
+- Character_search can be a Name (string) or a PlayerType (number), and is used to dictate which character you are editing.
+- Edits must use the same data structure as a CharacterData table.
+***
+
+`Utils.RemoveCharacter(character_search,remove_subcharacters)`
+Use to remove a CharacterData entry.
+- Character_search can be a Name (string) or a PlayerType (number), and is used to dictate which character you are editing.
+- remove_subcharacters can be true/false and sets whether to search and remove any other characters that have this character as a parent.
+***
+
+`Utils.GetCharacterByType(player_type)`
+Returns a CharacterData entry (or nil) using a player type.
+***
+
+`Utils.GetCharacterByName(player_name)`
+Returns a CharacterData entry (or nil) using a player name (case sensitive).
+***
+
+`Utils.GetCharacterIndexByType(player_type)`
+Returns a CharacterData entry index (or -1) using a player type.
+***
+
+`Utils.GetCharacterByName(player_name)`
+Returns a CharacterData entry index (or -1) using a player name (case sensitive).
+***
+
+`Utils.getUnlockedCharacters(no_mods,no_random)`
+
+Returns a table array of CharacterData(s). no_mods when true skips adding modded characters. no_random when true doesn't add the random character select at the end.
+***
+
+
+
 
 `Utils.GetPlayerID(player_entity)`
 
