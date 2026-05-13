@@ -134,25 +134,51 @@ Functions that are identical to REPENTOGON's functions but for non-REPENTOGON in
 Returns a table containing every EntityPlayer in the game.
 ***
 
-`Utils.GetPlayers()`
+`Utils.AnyoneIsPlayerType(player_type)`
 
-Returns a table containing every EntityPlayer in the game.
+Returns true if any player is of the entered type.
 ***
 
-`Utils.GetPlayers()`
+`Utils.AnyoneIsNotPlayerType(player_type)`
 
-Returns a table containing every EntityPlayer in the game.
+Returns true if any player is not of the entered type.
 ***
 
-`Utils.GetPlayers()`
+`Utils.AnyoneHasCollectible(collectible_type)`
 
-Returns a table containing every EntityPlayer in the game.
+Returns true if any player has the entered collectible type.
 ***
 
-`Utils.GetPlayers()`
+`Utils.AnyoneHasTrinket(trinket_type)`
 
-Returns a table containing every EntityPlayer in the game.
+Returns true if any player has the entered trinkettype.
 ***
+
+`Utils.FirstPlayerByType(player_type)`
+
+Returns the first instance of a player of the entered type.
+***
+
+`Utils.FirstPlayerNotType(player_type)`
+
+Returns the first instance of a player not of the entered type.
+***
+
+`Utils.GetNumCollectibles(collectible_type)`
+
+Returns the total number of the collectible type owned by all players.
+***
+
+`Utils.CanStartTrueCoop()`
+
+Returns true if other players can select other Isaac characters.
+***
+
+`Utils.IsCoopPlay()`
+
+Returns true if Co-op play has been started, either because there are two players playing or because the Character select wheel has been opened.
+***
+
 ### Character Functions
 `Utils.AddCharacter(player_name,player_type,achievement,hidden,tainted,parent,sprite)`
 Adds a modded character to the Coop Enhanced CharacterData table. Required for several mod functions to work properly with modded characters. 
