@@ -2,23 +2,27 @@ There are several APIs in Co-op Enhanced that mods can take advantage of and hoo
 
 ## Co-op Enhanced
 
-### Functions
-
-`CoopEnhanced.AddCharacter(player_name,player_type,achievement,sprite)`
-Adds a modded character to the Coop Enhanced CharacterData table. Required for several mod functions to work properly with modded characters. 
-- player_name can be any string.
-- player_type must be a number and the player_type the character uses.
-- achievement is a number and is used to detect if the character is unlocked, (Can be set to a negative number to prevent the mod from detecting them normally, or set to nil to always be unlocked). 
-- sprite can either be a Sprite object or a table containing SpriteData to build a sprite. Anything that render's head sprites will use this.
-***
-
+### Utility Functions
 `Utils.GetScreenDimensions()`
-
 Returns a table containing three variables. {Min (Vector), Max (Vector), Center (Vector)}
 *** 
 
-`Utils.clampFlow(min, max, val, step)`
+`Utils.encodeData(data)`
+Encodes data into a json string, but works with Vectors and layered tables.
+***
 
+`Utils.decodeData(data)`
+Decodes data from a json string back into tables.
+***
+
+`Utils.GetLocalizedString(category, input, language)`
+Localizes a text entry based on category and language.
+- Category can be any of the XML categories as a string (case sensitive) [See Categories](https://moddingofisaac.com/docs/rep/xml/XMLFiledocumentation.html)
+- Input is a string to be localized. If input does not have '#' as the first character it will attempt to format the input instead.
+- Language is a number. [See Language](https://repentogon.com/enums/Language.html)
+***
+
+`Utils.clampFlow(min, max, val, step)`
 clampOVERFlow or clampUNDERFlow. Takes a minimum and maximum value and changes the val by the step amount, flowing to the opposite end whenever the min/max is reached. (e.g. clampFlow(1, 3, 2, 2) returns 2, clampFlow(-2, 3, 3, 1) returns -2, etc)
 ***
 
@@ -46,6 +50,52 @@ Shifts numbered "array" tables by the step amount.
 
 Prints a table line-by-line into the console. Useful for debugging.
 ***
+
+### Character Functions
+`Utils.AddCharacter(player_name,player_type,achievement,hidden,tainted,parent,sprite)`
+Adds a modded character to the Coop Enhanced CharacterData table. Required for several mod functions to work properly with modded characters. 
+- player_name can be any string.
+- player_type must be a number and the player_type the character uses.
+- achievement is a number and is used to detect if the character is unlocked, (Can be set to a negative number to prevent the mod from detecting them normally, or set to nil to always be unlocked). 
+- hidden can be true/false and sets whether the character shows up in any Character Select menus.
+- tainted can be true/false and denotes whether the character is tainted.
+- parent can be a number and links the characters as a twin/tainted to a player type.
+- sprite can either be a Sprite object or a table containing SpriteData to build a sprite. Anything that render's head sprites will use this.
+***
+
+`Utils.EditCharacter(character_search,edits)`
+Edit an existing CharacterData entry with another table. This recursively replaces data.
+- Character_search can be a Name (string) or a PlayerType (number), and is used to dictate which character you are editing.
+- Edits must use the same data structure as a CharacterData table.
+***
+
+`Utils.RemoveCharacter(character_search,remove_subcharacters)`
+Use to remove a CharacterData entry.
+- Character_search can be a Name (string) or a PlayerType (number), and is used to dictate which character you are editing.
+- remove_subcharacters can be true/false and sets whether to search and remove any other characters that have this character as a parent.
+***
+
+`Utils.GetCharacterByType(player_type)`
+Returns a CharacterData entry (or nil) using a player type.
+***
+
+`Utils.GetCharacterByName(player_name)`
+Returns a CharacterData entry (or nil) using a player name (case sensitive).
+***
+
+`Utils.GetCharacterIndexByType(player_type)`
+Returns a CharacterData entry index (or -1) using a player type.
+***
+
+`Utils.GetCharacterByName(player_name)`
+Returns a CharacterData entry index (or -1) using a player name (case sensitive).
+***
+
+`Utils.getUnlockedCharacters(no_mods,no_random)`
+
+Returns a table array of CharacterData(s). no_mods when true skips adding modded characters. no_random when true doesn't add the random character select at the end.
+***
+
 
 `Utils.IsPauseMenuOpen()` `Utils.IsMCMenuOpen()` `Utils.IsDSSMenuOpen()`
 
@@ -110,21 +160,6 @@ Returns a Coop Enhanced Color object based on the entered name (case insensitive
 `Utils.GetColorIndexByName(color_name)`
 
 Returns an index that can be used to get a Coop Enhanced Color table based on the entered name (case insensitive).
-***
-
-`Utils.getUnlockedCharacters(no_mods,no_random)`
-
-Returns a table array of CharacterData(s). no_mods when true skips adding modded characters. no_random when true doesn't add the random character select at the end.
-***
-
-`Utils.getCharacterByType(player_type)`
-
-Returns a CharacterData(s) object, and it's index, based on the player type. Returns an empty table and -1 if none are found.
-***
-
-`Utils.getCharacterByName(player_name)`
-
-Returns a CharacterData(s) object, and it's index, based on the player name. Returns an empty table and -1 if none are found.
 ***
 
 `Utils.GetPlayerID(player_entity)`
