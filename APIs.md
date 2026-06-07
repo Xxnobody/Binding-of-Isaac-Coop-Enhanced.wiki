@@ -2,6 +2,29 @@ There are several APIs in Co-op Enhanced that mods can take advantage of and hoo
 
 ## Co-op Enhanced
 
+## Character Select Functions
+There are a few functions to get data for Joining players (Players cycling the Co-op Select menu) that the mod gives you access to.
+
+`CoopEnhanced.GetJoiningTotal()`
+
+Returns a number equal to the amount of players with the Co-op Character select menu open.
+***
+
+`CoopEnhanced.IsPlayerJoining()`
+
+Returns a boolean if a player has the Co-op Character select menu open.
+***
+
+`CoopEnhanced.GetJoiningByController(controller_index)`
+
+Returns a table containing joining data for the player with the specified controller_index, or nil if no one is found. Table includes {Index = Number, Controller = Number, Selected = Number, Character = CharacterData}
+***
+
+`CoopEnhanced.RemoveJoiningByController(controller_index)`
+
+Removes a joining player from the mod's data by using a controller_index. (Does not close the Coop menu).
+***
+
 ### Utility Functions
 `Utils.GetScreenDimensions()`
 
@@ -422,16 +445,6 @@ Returns HUD player data table for the Main player using the specified controller
 `CoopHUD.getDataFromEntity(player_entity)`
 
 Returns HUD player data table for the player using the specified EntityPlayer.
-***
-
-`CoopHUD.IsPlayerJoining()`
-
-Returns a boolean if a player has the Co-op Character select menu open.
-***
-
-`CoopHUD.getJoiningByController(controller_index)`
-
-Returns a table containing joining data for the player with the specified controller_index, or nil if no one is found. Table includes {Index = Number, Controller = Number, Selected = Number}
 ***
 
 `CoopHUD.createBanner(name, description, banner_type, display_bottom_paper)`
