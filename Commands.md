@@ -35,9 +35,10 @@ Removes an item/trinket/card/pill to the chosen player index.
 - Using 'coop removeitem' also works, but without autofill.
 ***
 
-`coop changeplayer <player_type> <player_index> <twin_index>`
+`coop changeplayer <player_type> <player_index> <change_items> <twin_index>`
 Change characters instantly, like using The Clicker with no down sides. 
 - **<player_type>**: Refers to a type of a character (i.e. Isaac, Cain, etc) as a number. ([See PlayerTypes](https://moddingofisaac.com/docs/rep/enums/PlayerType.html)).
+- **<change_items>**: Can be set to 'true' or 'false'. Setting as false prevents starting items from being replaced with the new <player_type>'s.
 - 'coop' can be omitted for this command.
 ***
 
